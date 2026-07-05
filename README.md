@@ -1,8 +1,9 @@
 # qbound — Q-Learning Sample-Complexity Testbed
 
 Empirical measurement of asynchronous Q-learning sample-complexity scaling on graph-generated
-MDPs (Watts–Strogatz-style near-regular graphs + barbell anchors). Implements
-`PIPELINE_SPEC_PREF.md` (v1.1, including amendments A1–A3).
+MDPs (Watts–Strogatz-style near-regular graphs + barbell anchors). The full experimental
+protocol is pre-registered in `configs/preregistration.yaml` (hash-frozen; see
+`configs/PREREG_FREEZE`).
 
 ## Methodology contract
 
@@ -47,11 +48,15 @@ scripts/       crossover_calc.py (Phase 0 notebook-equivalent)
 docs/          design notes, gate decisions, decision log
 ```
 
-## Stage status
+## Pipeline status
 
-- [x] Session 1: repo scaffold, manifest/executor skeleton, CI
-- [ ] Stage 1: graphs + exact layer (tests green)
-- [x] Stage 2: GATE A — design gate + compute forecast
-- [ ] Stage 3: learning engine
-- [x] Stage 4: GATE B — pilot
-- [ ] Stages 5–10 per spec
+- [x] Stage 1: graphs + exact layer
+- [x] Stage 2: design gate (GATE A) + compute forecast
+- [x] Stage 3: learning engine (occupancy invariant verified; 34M updates/s/core)
+- [x] Stage 4: pilot (GATE B)
+- [x] Stage 5: main sweep (5,835 runs; results/main/results_main.csv) + first-look fits
+- [x] Stage 6 runs: matched pairs (amendment AM-2 design; analysis pending)
+- [ ] Stage 7: skew slice + confirmatory constant-rate tier
+- [ ] Stage 8: gamma subgrid
+- [ ] Stage 9: final fits, holdout, figures (analysis freeze)
+- [ ] Stage 10: paper
