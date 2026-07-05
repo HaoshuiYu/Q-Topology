@@ -111,3 +111,14 @@ exploratory schedule, claims await the registered final analysis).
 - Confirmatory-tier constant rate: formula in learn/schedules.py is a parameterized
   placeholder; must be verified against the Li et al. 2021 theorem statement before
   Stage 7 runs.
+
+## 2026-07-04 — Stage 6 analysis + registered transfer test
+
+Matched pairs (AM-2 design): 11/24 (pair, eps) TOSTs formally equivalent; ALL 24 ratio
+point-estimates inside the frozen margin (k6/k10 in [1.00, 1.23]); consistent small
+systematic k-effect (~+10% harder at k=6) — mediators capture most but not all of the
+degree split; n=5 instances limits TOST power at tight eps. Transfer test (AM-2 item 2):
+F1 fit on the 36 WS cells predicts the held-out barbell family at 14.6% median rel err
+(vs 12.6% within-family holdout) — cross-geometry extrapolation works; F0 30.9%, F3 26.3%,
+F2 ~400x off. Full tables: docs/matched_analysis.md, docs/transfer_test.md,
+results/matched/pair_table.csv.
