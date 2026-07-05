@@ -6,7 +6,7 @@ Per-run sample cap = 3 x raw F1 forecast at the tightest eps (frozen censoring
 rule). Resumable and idempotent: completed config hashes are skipped, so the
 sweep can be killed and relaunched freely.
 
-Launch DETACHED (long sweeps never run inside an interactive session):
+Launch DETACHED (long sweeps should survive the terminal closing):
     nohup ~/venvs/qbound/bin/python scripts/run_main_sweep.py >> results/main/sweep.log 2>&1 &
 """
 
