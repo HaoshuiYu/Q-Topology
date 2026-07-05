@@ -1,0 +1,21 @@
+# Stage 8 gamma subgrid (spec + amendment A1: 4th point at 0.45).
+# 7 cells spanning the mediator cloud (4 corners, 2 interior, 1 barbell),
+# each run at gamma in {0.45, 0.5, 0.7, 0.85}; gamma_base=0.6 rows already
+# exist from the main sweep, giving 5 gamma points per cell for the global
+# theta fit. Poly schedule; full main-tier budget per cell.
+# Pre-launch forecast recheck + trim rule: see docs/gamma_forecast.md.
+
+master_seed: 20260702
+gammas: [0.45, 0.5, 0.7, 0.85]
+budget:
+  instances: 5
+  seeds: 30
+
+cells:
+  - {cell_id: ws_N200_k10_p1.0,  family: ws, n: 200,  k: 10, p: 1.0}     # fast / large mu
+  - {cell_id: ws_N200_k6_p0.0,   family: ws, n: 200,  k: 6,  p: 0.0}     # slow-ish / large mu
+  - {cell_id: ws_N1000_k10_p1.0, family: ws, n: 1000, k: 10, p: 1.0}     # fast / small mu
+  - {cell_id: ws_N1000_k6_p0.0,  family: ws, n: 1000, k: 6,  p: 0.0}     # slowest WS / small mu
+  - {cell_id: ws_N500_k6_p0.002, family: ws, n: 500,  k: 6,  p: 0.002}   # interior
+  - {cell_id: ws_N500_k10_p0.05, family: ws, n: 500,  k: 10, p: 0.05}    # interior (skew-slice base)
+  - {cell_id: barbell_m35_L40,   family: barbell, m: 35, L: 40}          # anchor
