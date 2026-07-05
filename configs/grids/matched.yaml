@@ -1,0 +1,85 @@
+status: adopted as amendment AM-2 (2026-07-04)
+master_seed: 20260702
+gamma_base: 0.6
+budget:
+  instances: 5
+  seeds: 30
+pairs:
+- pair_id: 0
+  target_t_mix: 87.5
+  mu_min: 0.0008333333333333334
+  member_a:
+    n: 209
+    k: 6
+    p: 0.006379585326953748
+    t_mix: 85
+  member_b:
+    n: 117
+    k: 10
+    p: 0.0011965811965811966
+    t_mix: 85
+- pair_id: 1
+  target_t_mix: 25.0
+  mu_min: 0.0008333333333333334
+  member_a:
+    n: 200
+    k: 6
+    p: 0.017333333333333333
+    t_mix: 25
+  member_b:
+    n: 121
+    k: 10
+    p: 0.006942148760330578
+    t_mix: 26
+- pair_id: 2
+  target_t_mix: 543.9
+  mu_min: 0.0003333333333333333
+  member_a:
+    n: 498
+    k: 6
+    p: 0.0012717536813922356
+    t_mix: 561
+  member_b:
+    n: 300
+    k: 10
+    p: 0.0004
+    t_mix: 552
+- pair_id: 3
+  target_t_mix: 155.4
+  mu_min: 0.0003333333333333333
+  member_a:
+    n: 499
+    k: 6
+    p: 0.00447561790247161
+    t_mix: 154
+  member_b:
+    n: 293
+    k: 10
+    p: 0.002252559726962457
+    t_mix: 163
+- pair_id: 4
+  target_t_mix: 1391.6
+  mu_min: 0.00020833333333333335
+  member_a:
+    n: 767
+    k: 6
+    p: 0.0014341590612777053
+    t_mix: 1330
+  member_b:
+    n: 480
+    k: 10
+    p: 0.00016666666666666666
+    t_mix: 1403
+- pair_id: 5
+  target_t_mix: 397.6
+  mu_min: 0.00020833333333333335
+  member_a:
+    n: 800
+    k: 6
+    p: 0.0027083333333333334
+    t_mix: 406
+  member_b:
+    n: 481
+    k: 10
+    p: 0.0008316008316008316
+    t_mix: 396

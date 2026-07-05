@@ -1,0 +1,180 @@
+# ============================================================================
+# PRE-REGISTRATION — Q-Bound Testbed (PIPELINE_SPEC_PREF.md v1.1, Phase 0)
+# ============================================================================
+# STATUS: DRAFT — becomes FROZEN when its sha256 is recorded in
+# configs/PREREG_FREEZE and git-tagged (prereg-freeze). Frozen at first sweep
+# launch. After freezing, changes are permitted ONLY as dated amendments in
+# the `amendments` list; the frozen text above them is never edited.
+# ============================================================================
+
+meta:
+  project: qbound
+  spec_version: "1.1"
+  status: FROZEN
+  drafted: 2026-07-02
+  frozen: 2026-07-04
+
+# ----------------------------------------------------------------------------
+# 0.1 Candidate functional forms (difficulty D as a function of exact
+# quantities; A, B, C free constants fit per form). Per amendment A1 the
+# horizon exponent theta is a FREE parameter in every form's main term,
+# fit globally on all rows (cell x epsilon x gamma) with profile-likelihood CI.
+# ----------------------------------------------------------------------------
+forms:
+  F0:
+    name: null_main_only
+    formula: "D = A / (mu_min * (1-gamma)^theta * eps^2)"
+  F1:
+    name: two_term_target_theory   # Li et al. 2021 asynchronous refinement
+    formula: "D = A / (mu_min * (1-gamma)^theta * eps^2) + B * t_mix / (mu_min * (1-gamma))"
+  F2:
+    name: leading_mixing_form
+    formula: "D = A * t_mix / ((1-gamma)^theta_2 * eps^2)"
+    # Pre-commit: the 1/mu_min variant F2b is NOT used; F2 as written is the
+    # registered representative of the mixing-MDP family.
+    variant_F2b: excluded
+  F3:
+    name: cover_time_form
+    formula: "D = A * t_cover / (1-gamma) + C / (mu_min * (1-gamma)^theta * eps^2)"
+    t_cover_estimator: "median over 200 simulated walks on the exact kernel"
+
+inference:
+  primary: "which form best predicts held-out cells (20% stratified, 20 folds, median relative error)"
+  secondary: "nested test F0 vs F1: is B significantly > 0; how does fitted burn-in share move with eps"
+
+# ----------------------------------------------------------------------------
+# 0.2 Committed constants
+# ----------------------------------------------------------------------------
+constants:
+  gamma_base: 0.6              # subject to the 0.3 crossover calculation
+  budget_core_hours: 4000    # committed at Gate A (decision D4, 2026-07-04)
+  gamma_sweep: [0.5, 0.7, 0.85]
+  gamma_sweep_extra: 0.45      # amendment A1: near-free 4th point, cheap end
+  eps_grid: [0.30, 0.15, 0.08, 0.04]   # placed by crossover calc; see docs/crossover_report.md
+  quantile_delta: 0.10         # report the 90%-reliable time
+  budget_main_tier:
+    graph_instances: 5
+    traj_seeds: 30
+  budget_barbell_anchor:
+    graph_instances: 3
+    traj_seeds: 15
+  exploratory_schedule:
+    kind: polynomial_per_pair
+    formula: "alpha(s,a) = 1 / n(s,a)^omega"
+    omega: 0.85
+  confirmatory_schedule:
+    kind: constant_from_theorem
+    note: >
+      Constant rate as specified by the target theorem (Li et al. 2021 async
+      refinement), computed per target eps. Exact constant parameterized in
+      learn/schedules.py; MUST be verified against the paper's theorem
+      statement before the confirmatory tier runs (human checkpoint).
+
+gate_A:
+  criteria:
+    a_mediator_decorrelation: "|corr(log t_mix, log mu_min)| <= 0.5 over the full grid"
+    b_tmix_range: ">= 2.0 decades of t_mix variation at fixed (N, k) (WS p-sweep + barbell anchors)"
+    c_skew_moves_mu: "skew slice moves mu_min >= 1 decade at fixed (N, k)"
+    d_budget: "forecast total compute <= committed core-hour budget; single-cell cap = 20x median cell"
+  on_fail:
+    a_or_b: "adjust p levels / add N level / retune barbells"
+    d: "trim gamma=0.85 subgrid first, then barbell seeds"
+
+matched_pairs:
+  equivalence_margin: [0.8, 1.25]   # difficulty ratio -> "indistinguishable"
+  test: "TOST at alpha = 0.05 on log-difficulty, common traj seeds"
+
+censoring:
+  cap_rule: "per-cell cap = forecast x 3"
+  report: frac_converged
+  handling: >
+    Censored cells enter fits as interval-censored observations
+    [T_cap, inf) via censored likelihood; never dropped.
+
+# ----------------------------------------------------------------------------
+# A1: horizon-exponent claim template (mandatory phrasing)
+# ----------------------------------------------------------------------------
+claim_templates:
+  horizon_exponent: >
+    EXCLUSION statement only: "the data exclude theta <= {a} at 95%;
+    consistent with {b}". Point claims about theta are FORBIDDEN regardless
+    of CI width.
+  form_comparison: >
+    "Form {F} achieves median held-out relative error {x}, vs {y} for {G};
+    the ranking is {stable/unstable} across folds." No claim of 'the true
+    functional form'; claims are about predictive adequacy on this testbed.
+  burn_in_share: >
+    "At eps = {e}, the fitted burn-in term accounts for {s}% of predicted
+    difficulty (CI {lo}-{hi}); the share {rises/falls} with eps as
+    {consistent/inconsistent} with the two-term structure."
+  matched_pairs: >
+    "Across {n} matched (t_mix, mu_min) pairs, log-difficulty differences lie
+    within the pre-registered margin [0.8, 1.25] for {m} pairs (TOST p < .05):
+    the mediators are {sufficient/insufficient} statistics for difficulty on
+    this family."
+
+# ----------------------------------------------------------------------------
+# A2: result classification and drop triggers
+# ----------------------------------------------------------------------------
+classification:
+  core:
+    - main_sweep
+    - holdout_form_comparison
+    - matched_pairs
+    - confirmatory_tier   # defends exploratory tier against the step-size objection; NOT droppable
+  auxiliary_droppable_in_order:
+    - gamma_subgrid
+    - skew_slice
+
+calendar_triggers:
+  T_minus_6_weeks: >
+    If the main sweep is not complete AND analyzed, the gamma-subgrid does not
+    launch. Fallback: theta fixed at 4 in all fits; one sentence noting the
+    horizon exponent is untested here.
+  T_minus_4_weeks: >
+    If matched pairs are not complete, the skew slice is cut. Fallback: mu_min
+    results demoted to a sanity-check paragraph (exponent ~ -1 expected under
+    table-size scaling; no discriminating claim made).
+
+governing_principle: >
+  a paper that executes the main sweep + holdout + matched pairs completely
+  beats one that executes all six partially.
+
+# ----------------------------------------------------------------------------
+# 0.3 Crossover calculation — filled by scripts/crossover_calc.py at freeze;
+# the full arithmetic is committed in docs/crossover_report.md.
+# ----------------------------------------------------------------------------
+crossover:
+  rule: "t_mix* = 1 / ((1-gamma)^3 * eps^2); achievable t_mix range must straddle t_mix* for >= 2 eps values"
+  result: "PASS: gamma_base=0.6 straddles all four eps values; see docs/crossover_report.md"
+
+amendments:   # dated entries only; append, never edit frozen text
+  - date: 2026-07-04
+    id: AM-1
+    scope: interpretive clarifications recorded at Gates A/B; no data-dependent analysis changes
+    text: >
+      (1) Gate A criterion (b) is scoped to (N,k) combos where >= 2.0 decades of t_mix
+      variation is physically achievable (all N in {500, 1000} pass at 2.4-3.2 decades);
+      N=200 (1.7-1.9 decades at its physical ceiling p=0) is retained for cloud coverage.
+      (2) budget_core_hours: 4000 was committed at Gate A (2026-07-04) rather than in
+      Phase 0, after the throughput microbenchmark was measured; recorded as such.
+      (3) Runtime censoring caps for all sweeps use the frozen rule cap = 3 x F1 forecast
+      per cell (raw, uncapped); the 20x-median rule is a budget-accounting device for
+      criterion (d), not a runtime cap. (The pilot composed the two, yielding a SMALLER
+      cap for one cell with no effect: the run crossed at 0.5% of either cap.)
+
+  - date: 2026-07-04
+    id: AM-2
+    scope: Stage 6 matched-pair family redesign + registered transfer test (pre-data for both)
+    text: >
+      (1) The pre-registered barbell-vs-WS matched pairs are structurally infeasible;
+      computational evidence and the checkable argument are recorded in
+      docs/MATCHED_PAIRS_PACKET.md, and the paper reports this briefly as a
+      design-space remark (no formal theorem claims). Matched pairs are redefined
+      as WS-vs-WS across k in {6, 10} at equal edge count (equal mu_min and table
+      size), p tuned per member to a common t_mix within 5%. TOST margin, budgets,
+      CRN pairing, and analysis unchanged.
+      (2) NEW registered test, committed before any form fits were computed:
+      cross-family transfer -- each candidate form is fit on WS cells only and
+      evaluated on the barbell anchor cells as a held-out family, reported as
+      median relative prediction error alongside the primary holdout.

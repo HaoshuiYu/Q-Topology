@@ -1,0 +1,19 @@
+# Pre-registration freeze record
+# The frozen text of configs/preregistration.yaml is fixed as of the date below.
+# Any change other than appending dated entries to the `amendments:` list is a
+# protocol violation. Verify: sha256sum configs/preregistration.yaml; the
+# original frozen text is preserved at tag `prereg-freeze`
+# (git show prereg-freeze:configs/preregistration.yaml).
+file: configs/preregistration.yaml
+sha256: e61f40a60597cf5bbe3e5923f806d76ba5e1d5f8f8e77abd38ca2afd5f11d253
+frozen: 2026-07-04
+gate_a: docs/GATE_A_DECISION.md (PASS)
+# --- amendment record ---
+# AM-1 appended 2026-07-04 (interpretive clarifications from Gates A/B; text
+# drafted in docs/GATE_B_DECISION.md).
+amended_sha256: aef1ccd3df15868c506a85304a212929b2d29dc0af1fba3916c73e6945fb6b2d
+amended: 2026-07-04
+# AM-2 appended 2026-07-04 (matched-pair redesign + registered cross-family
+# transfer test, both pre-data; evidence in docs/MATCHED_PAIRS_PACKET.md).
+amended_sha256_am2: 49cf0ad1842dce7eb0e4ead849143be8756e014179db224295c36dcd8961b6e9
+amendments: [AM-1, AM-2]

@@ -1,0 +1,29 @@
+# Main design grid (spec 2.1), p-levels tuned per docs/design_calibration.md
+# (2026-07-02 probe): six disorder levels spreading log t_mix roughly evenly,
+# with p=0 (pure ring) anchoring the slow end inside the WS block itself.
+# Barbell anchors sized so t_mix lands above the slowest WS cell (20,330 at
+# N=1000, k=6, p=0): 1.7x / 5.2x / 9.9x. Ratified (or adjusted) at GATE A.
+
+master_seed: 20260702
+gamma_base: 0.6
+
+ws_block:
+  N: [200, 500, 1000]
+  k: [6, 10]
+  p: [0.0, 0.0005, 0.002, 0.01, 0.05, 1.0]
+  instances: 5
+  seeds: 30
+
+barbell_anchors:
+  configs:
+    - {m: 35, L: 40}    # t_mix ~ 34,536  (probe)
+    - {m: 50, L: 60}    # t_mix ~ 105,140
+    - {m: 60, L: 80}    # t_mix ~ 201,445
+  instances: 3
+  seeds: 15
+
+skew_slice:
+  cell: {N: 500, k: 10, p: 0.05}
+  q: [uniform, 0.02]
+  instances: 5
+  seeds: 30

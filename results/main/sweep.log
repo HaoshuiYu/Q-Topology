@@ -1,0 +1,2 @@
+main sweep: 5835 runs, worst-case 4.658e+12 samples (~38 core-h at measured throughput)
+sweep finished in 6.57 h wall: {'skipped': 0, 'done': 5835, 'failed': 0}

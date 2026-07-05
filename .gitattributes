@@ -1,0 +1,5 @@
+# The project executes inside WSL/Linux; keep LF everywhere so bash scripts
+# and hash-frozen files (preregistration.yaml) are byte-stable across checkouts.
+* text=auto eol=lf
+*.png binary
+*.npz binary
