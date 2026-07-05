@@ -1,1 +1,2 @@
 matched pairs: 1800 runs, worst-case 4.168e+11 samples (~3 core-h)
+finished in 0.52 h wall: {'skipped': 0, 'done': 1800, 'failed': 0}
