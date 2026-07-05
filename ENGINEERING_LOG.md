@@ -122,3 +122,14 @@ F1 fit on the 36 WS cells predicts the held-out barbell family at 14.6% median r
 (vs 12.6% within-family holdout) — cross-geometry extrapolation works; F0 30.9%, F3 26.3%,
 F2 ~400x off. Full tables: docs/matched_analysis.md, docs/transfer_test.md,
 results/matched/pair_table.csv.
+
+## 2026-07-04 — Skew discrimination + theta-profile machinery
+
+Stage 7.1 (data already in results_main.csv): starving one action (q=0.02) at fixed
+(500,10,p=0.05) drops mu_min 32x and raises difficulty 6-7x across all eps — implied
+mu_min exponent ~ -0.54. Table-size-only scaling (exponent 0) is decisively rejected;
+pure 1/mu_min scaling (-1) is too strong on this slice: difficulty follows the rarest
+pair's visit share sub-linearly here. Single cell, one skew level; exploratory guardrails
+apply. Built + synthetic-verified profile-likelihood CI for theta (analysis/profile.py,
+exclusion-statement phrasing enforced) and the gamma aggregation + global free-theta fit
+scripts — both fire as soon as the gamma sweep (running detached) completes. 63 tests.
