@@ -1,0 +1,13 @@
+confirmatory cells: ['ws_N200_k10_p1.0', 'ws_N200_k6_p0.0', 'ws_N1000_k10_p1.0', 'ws_N1000_k6_p0.0', 'ws_N500_k10_p0.0'] (crossover ref t*=2,441)
+  ws_N200_k10_p1.0 eps=0.15: T=1.05e+07 eta=0.5000 (clipped)
+  ws_N200_k10_p1.0 eps=0.04: T=1.47e+08 eta=0.2268
+  ws_N200_k6_p0.0 eps=0.15: T=1.36e+07 eta=0.5000 (clipped)
+  ws_N200_k6_p0.0 eps=0.04: T=9.52e+07 eta=0.1954
+  ws_N1000_k10_p1.0 eps=0.15: T=5.28e+07 eta=0.5000 (clipped)
+  ws_N1000_k10_p1.0 eps=0.04: T=7.33e+08 eta=0.2901
+  ws_N1000_k6_p0.0 eps=0.15: T=9.46e+08 eta=0.1400
+  ws_N1000_k6_p0.0 eps=0.04: T=1.35e+09 eta=0.1030
+  ws_N500_k10_p0.0 eps=0.15: T=1.07e+08 eta=0.5000 (clipped)
+  ws_N500_k10_p0.0 eps=0.04: T=4.47e+08 eta=0.2209
+confirmatory tier: 300 runs, 1.17e+11 samples (~0.9 core-h)
+finished in 0.17 h wall: {'skipped': 0, 'done': 300, 'failed': 0}
