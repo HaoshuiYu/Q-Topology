@@ -83,7 +83,7 @@ def test_schedules():
     expected = np.log(7e8) ** 3 / (0.4 * 7e8 * 1e-4)
     assert abs(c["raw_eta"] - expected) < 1e-12
     assert 0 < c["alpha"] <= 0.5
-    assert c["verified"] is False
+    assert c["verified"] is True  # Option B sign-off, 2026-07-04
     # small T at loose eps can push the raw formula above the clip
     c2 = theorem_rate(t_total=10**6, mu_min=1e-4, gamma=0.6)
     assert c2["clipped"] and c2["alpha"] == 0.5

@@ -58,6 +58,6 @@ poly schedule, under the target theorem's own rate structure; it does not
 validate the theorem's unspecified universal constants, which no experiment
 at feasible scale can.
 
-- [ ] Sign-off recorded: Option B, c1 = 1, delta = 0.1, eta clip 0.5
-      (pending — runs do not launch until this box is checked and the
-      `verified` flag in learn/schedules.py is flipped by the sign-off commit)
+- [x] Sign-off recorded 2026-07-04: Option B adopted, c1 = 1, delta = 0.1,
+      eta clip 0.5. The `verified` flag in learn/schedules.py is flipped by
+      this commit; the tier launches with these settings.

@@ -43,5 +43,7 @@ def theorem_rate(
         "raw_eta": float(eta),
         "clipped": bool(eta > clip),
         "t_total": int(t_total),
-        "verified": False,   # flipped by the sign-off commit
+        # Option B instantiation signed off 2026-07-04
+        # (docs/confirmatory_rate_verification.md)
+        "verified": True,
     }
