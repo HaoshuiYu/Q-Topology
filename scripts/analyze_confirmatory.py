@@ -25,7 +25,8 @@ from qbound.measure import crossing_time, quantile_curve
 
 def main() -> None:
     manifest = Manifest(REPO / "results/confirmatory/runs.jsonl")
-    records = [r for r in manifest.records().values() if r["status"] == "done"]
+    records = [r for r in manifest.records().values()
+               if r["status"] == "done" and r["config"]["stage"] == "confirmatory"]
     by_batch = defaultdict(list)
     for r in records:
         cfg = r["config"]
