@@ -8,7 +8,7 @@ from numpy.random import SeedSequence
 from qbound.exact import occupancy, q_star, stationary_distribution
 from qbound.graphs import ring_lattice, ws_graph
 from qbound.learn import checkpoint_grid, plateau_flag, poly, run_qlearning
-from qbound.learn.schedules import constant_from_theorem
+from qbound.learn.schedules import theorem_rate
 from qbound.mdp import build_mdp, reward_means, uniform_policy
 from qbound.seeds import reward_seed, traj_seed
 
@@ -78,12 +78,17 @@ def test_schedules():
     assert s == {"kind": "poly", "omega": 0.85}
     with pytest.raises(ValueError):
         poly(0.3)
-    c = constant_from_theorem(eps=0.15, t_mix=100, mu_min=1e-4, gamma=0.6)
-    assert 0 < c["alpha"] < 1
+    # theorem rate (arXiv:2102.06548 eq. 52a): eta = c1 log^3(T)/((1-g) T mu_min)
+    c = theorem_rate(t_total=7 * 10**8, mu_min=1e-4, gamma=0.6)
+    expected = np.log(7e8) ** 3 / (0.4 * 7e8 * 1e-4)
+    assert abs(c["raw_eta"] - expected) < 1e-12
+    assert 0 < c["alpha"] <= 0.5
     assert c["verified"] is False
-    # tighter eps -> no larger alpha
-    c2 = constant_from_theorem(eps=0.04, t_mix=100, mu_min=1e-4, gamma=0.6)
-    assert c2["alpha"] <= c["alpha"]
+    # small T at loose eps can push the raw formula above the clip
+    c2 = theorem_rate(t_total=10**6, mu_min=1e-4, gamma=0.6)
+    assert c2["clipped"] and c2["alpha"] == 0.5
+    with pytest.raises(ValueError):
+        theorem_rate(t_total=10**6, mu_min=1e-4, gamma=0.6, c1=1.5)
 
 
 def test_checkpoint_grid_properties():

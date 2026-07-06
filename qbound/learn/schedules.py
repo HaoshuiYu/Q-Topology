@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import numpy as np
+
 
 def poly(omega: float = 0.85) -> dict:
     """Exploratory schedule: per-pair polynomial rate alpha(s,a) = 1/n(s,a)^omega."""
@@ -10,29 +12,36 @@ def poly(omega: float = 0.85) -> dict:
     return {"kind": "poly", "omega": omega}
 
 
-def constant_from_theorem(
-    eps: float,
-    t_mix: float,
+def theorem_rate(
+    t_total: int,
     mu_min: float,
     gamma: float,
     c1: float = 1.0,
-    c2: float = 1.0,
+    clip: float = 0.5,
 ) -> dict:
-    """Confirmatory schedule: constant rate as prescribed by the target theorem
-    (Li et al. 2021, asynchronous Q-learning refinement), computed per target eps.
+    """Confirmatory schedule: the constant rate of the target theorem
+    (arXiv:2102.06548 Theorem 4, eq. 52a — the asynchronous (1-gamma)^4 result):
 
-    TODO: verify this formula and the constants c1, c2 against the paper's
-    theorem statement BEFORE the confirmatory tier runs. Placeholder structure:
+        eta = c1 * log^3(T) / ((1-gamma) * T * mu_min),   0 < c1 <= 1
 
-        alpha = c1 * min( (1-gamma)^4 * eps^2 , c2 / t_mix )
+    with T the total run length (chosen per target eps by the caller; see
+    docs/confirmatory_rate_verification.md for the instantiation decision).
+    eta is clipped at `clip`: the theorem presumes T large enough that
+    eta << 1, which can fail at loose eps / small T.
 
-    following the theorem's constant-rate scaling; c1/c2 are config parameters
-    so a correction is a config change, not a code change. The verified flag
-    stays False until the check against the paper is done.
+    The `verified` flag reflects the sign-off status of the instantiation
+    (Option B in the verification document).
     """
-    if not 0 < eps < 1:
-        raise ValueError("eps in (0,1)")
-    alpha = c1 * min((1.0 - gamma) ** 4 * eps**2, c2 / t_mix)
-    if not 0.0 < alpha < 1.0:
-        raise ValueError(f"theorem rate alpha={alpha} outside (0,1); check inputs")
-    return {"kind": "constant", "alpha": alpha, "eps": eps, "verified": False}
+    if not 0 < c1 <= 1.0:
+        raise ValueError("c1 in (0, 1] per the theorem")
+    if t_total < 3:
+        raise ValueError("t_total too small")
+    eta = c1 * np.log(float(t_total)) ** 3 / ((1.0 - gamma) * t_total * mu_min)
+    return {
+        "kind": "constant",
+        "alpha": float(min(eta, clip)),
+        "raw_eta": float(eta),
+        "clipped": bool(eta > clip),
+        "t_total": int(t_total),
+        "verified": False,   # flipped by the sign-off commit
+    }
