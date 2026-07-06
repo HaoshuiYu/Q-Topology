@@ -11,3 +11,27 @@ confirmatory cells: ['ws_N200_k10_p1.0', 'ws_N200_k6_p0.0', 'ws_N1000_k10_p1.0',
   ws_N500_k10_p0.0 eps=0.04: T=4.47e+08 eta=0.2209
 confirmatory tier: 300 runs, 1.17e+11 samples (~0.9 core-h)
 finished in 0.17 h wall: {'skipped': 0, 'done': 300, 'failed': 0}
+ws_N200_k10_p1.0 eps=0.15 j=1: T=4.21e+07
+ws_N200_k10_p1.0 eps=0.15 j=2: T=1.68e+08
+ws_N200_k10_p1.0 eps=0.15 j=3: T=6.73e+08
+ws_N200_k10_p1.0 eps=0.15 j=4: T=2.69e+09
+ws_N200_k10_p1.0 eps=0.04 j=1: T=5.86e+08
+ws_N200_k10_p1.0 eps=0.04 j=2: T=2.35e+09
+ws_N200_k10_p1.0 eps=0.04 j=3: T=9.38e+09
+ws_N200_k10_p1.0 eps=0.04 j=4: T=3.75e+10
+ws_N200_k6_p0.0 eps=0.15 j=1: T=5.43e+07
+ws_N200_k6_p0.0 eps=0.15 j=2: T=2.17e+08
+ws_N200_k6_p0.0 eps=0.15 j=3: T=8.69e+08
+ws_N200_k6_p0.0 eps=0.15 j=4: T=3.48e+09
+  crossed at j=4
+ws_N200_k6_p0.0 eps=0.04 j=1: T=3.81e+08
+ws_N200_k6_p0.0 eps=0.04 j=2: T=1.52e+09
+ws_N200_k6_p0.0 eps=0.04 j=3: T=6.09e+09
+ws_N200_k6_p0.0 eps=0.04 j=4: T=2.44e+10
+ws_N1000_k10_p1.0 eps=0.15 j=1: T=2.11e+08
+ws_N1000_k10_p1.0 eps=0.15 j=2: T=8.44e+08
+ws_N1000_k10_p1.0 eps=0.15 j=3: T=3.38e+09
+ws_N1000_k10_p1.0 eps=0.15 j=4: T=1.35e+10
+ws_N1000_k10_p1.0 eps=0.04 j=1: T=2.93e+09
+ws_N1000_k10_p1.0 eps=0.04 j=2: T=1.17e+10
+ws_N1000_k10_p1.0 eps=0.04 j=3: T=4.69e+10
