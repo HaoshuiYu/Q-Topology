@@ -133,3 +133,16 @@ pair's visit share sub-linearly here. Single cell, one skew level; exploratory g
 apply. Built + synthetic-verified profile-likelihood CI for theta (analysis/profile.py,
 exclusion-statement phrasing enforced) and the gamma aggregation + global free-theta fit
 scripts — both fire as soon as the gamma sweep (running detached) completes. 63 tests.
+
+## 2026-07-04 — Corrections after figure inspection
+
+Two prose claims in earlier entries overstated the committed tables (the tables were and
+are correct). (1) "No cell is burn-in-dominated": WRONG — the fitted F1 burn-in share on
+the barbell anchors is ~0.7 at eps=0.30, falling to ~0.04 at eps=0.04 (fig2); the correct
+statement is that burn-in dominates only the slow-mixing anchors at loose eps, never
+exceeds ~10% across the WS block, and falls with eps everywhere — the two-term signature
+at a B-constant far below the bound's. (2) "All 24 matched-pair ratios inside the margin":
+WRONG — pair 0 exceeds the margin at three eps values (ratio up to 1.37) and pair 2 at
+eps=0.30 (fig4); ~20/24 point estimates lie inside, all exceedances in the +k=6 direction,
+concentrated at the smallest pair and loose eps. Both corrections traced to summarizing
+from partial terminal output instead of the artifacts; figures are now the review surface.
