@@ -146,3 +146,13 @@ WRONG — pair 0 exceeds the margin at three eps values (ratio up to 1.37) and p
 eps=0.30 (fig4); ~20/24 point estimates lie inside, all exceedances in the +k=6 direction,
 concentrated at the smallest pair and loose eps. Both corrections traced to summarizing
 from partial terminal output instead of the artifacts; figures are now the review surface.
+
+## 2026-07-06 — Standing decisions for the workshop cycle
+
+Decided: the workshop submission reports completed results (main sweep, holdout, transfer,
+matched pairs, skew, and — expected well before the deadline — the theta profile and the
+schedule-overhead measurements), not the originally planned preliminary-snapshot framing;
+claims stay inside the frozen templates with tier labels. Amendment AM-3 is pre-authorized
+as drafted in docs/AM3_PACKET.md, pending only the B' numbers; it is appended to the prereg
+once docs/confirmatory_b2.md exists. Venue selection on Jul 11 follows
+docs/workshop_selection_rubric.md as committed.
