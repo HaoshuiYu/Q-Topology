@@ -61,3 +61,20 @@ at feasible scale can.
 - [x] Sign-off recorded 2026-07-04: Option B adopted, c1 = 1, delta = 0.1,
       eta clip 0.5. The `verified` flag in learn/schedules.py is flipped by
       this commit; the tier launches with these settings.
+
+## Addendum (2026-07-04, after the Option B runs): outcome and escalation B'
+
+Outcome: all 10 (cell, eps) batches CENSORED — the 90%-quantile plateaus above
+the target eps (docs/confirmatory_analysis.md). Diagnosis: eta(T) at
+T = 3x forecast is 3-4 orders of magnitude larger than eta at the theorem's
+own (infeasible) T; constant-rate Q-learning at large eta floors at a noise
+level above eps. This is a real, reportable property of the theorem's rate at
+realizable scales, not an implementation defect (the poly schedule crosses the
+same targets on the same trajectories' seeds).
+
+Escalation B' (registered here before any B' data): per (cell, eps), rerun the
+30-seed batch at T_j = 3 x forecast x 4^j for j = 1, 2, ... until the batch
+crosses eps or j = 4; report the first-crossing T (an empirical self-consistent
+sample size for the theorem's schedule shape) alongside the Option-B floors.
+Agreement is then assessed at the first-crossing batches. eta continues to
+follow (52a) exactly at each T_j; nothing else changes.
