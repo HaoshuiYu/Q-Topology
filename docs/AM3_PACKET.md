@@ -36,6 +36,7 @@ never crossing within the 256x ladder (overhead lower bounds ~15x-45x).
       addressed by these measurements; the exploratory tier's conclusions
       stand on their own, with the schedule-dependence of the burn-in-share
       direction checked on whatever B' batches converged.
+```
 
 ## Why this preserves the tier's function
 
@@ -44,4 +45,3 @@ different schedule than the theorem analyzes." The redefined deliverable
 answers that objection with data: the analyzed schedule was run, its behavior
 at every feasible budget is characterized, and its cost relative to the
 practical schedule is quantified in the theorem's own native setting.
-```
