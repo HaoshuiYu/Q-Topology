@@ -95,13 +95,35 @@ def export_tables() -> None:
     for name, path, cols in [
         ("confirmatory_floors", REPO / "results/confirmatory/comparison.csv",
          ["cell_id", "eps", "d_exploratory", "ratio_conf_over_expl", "censored"]),
-        ("confirmatory_b2", REPO / "results/confirmatory/b2_table.csv",
-         ["cell_id", "eps", "t_cap", "alpha", "crossed"]),
     ]:
         if path.exists():
             df = pd.read_csv(path)[cols]
             (tdir / f"{name}.tex").write_text(
                 df.to_latex(index=False, float_format="%.3g"), encoding="utf-8")
+
+    # B' ladder: first crossings with relative overhead; censored rows as bounds
+    b2 = REPO / "results/confirmatory/b2_table.csv"
+    if b2.exists():
+        df = pd.read_csv(b2)
+        expl = pd.read_csv(REPO / "results/main/results_main.csv").set_index(
+            ["cell_id", "eps"])["difficulty"]
+        rows = []
+        for (cell, eps), sub in df.groupby(["cell_id", "eps"]):
+            d_poly = expl.get((cell, eps), float("nan"))
+            crossed = sub[sub["crossed"]]
+            if len(crossed):
+                d_theo = crossed["d_theorem_rate"].min()
+                overhead = f"{d_theo / d_poly:.1f}x"
+                d_str = f"{d_theo:.3g}"
+            else:
+                d_str = r">= {:.3g} (censored)".format(sub["t_cap"].max())
+                overhead = r">= {:.0f}x".format(sub["t_cap"].max() / d_poly)
+            rows.append({"cell": cell, r"$\varepsilon$": eps,
+                         "$D$ (poly)": f"{d_poly:.3g}",
+                         "$D$ (theorem rate)": d_str,
+                         "overhead vs poly": overhead})
+        (tdir / "confirmatory_b2.tex").write_text(
+            pd.DataFrame(rows).to_latex(index=False), encoding="utf-8")
 
     # per-cell main results (appendix-scale)
     main = rm[["cell_id", "t_mix", "mu_min", "eps", "difficulty",
