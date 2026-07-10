@@ -1,8 +1,7 @@
 # Results compendium — single source of truth for paper writing
 
-As of 2026-07-07. Two results pending (marked PENDING): the theta profile
-(gamma sweep finishing) and the B' schedule-overhead table (ladder finishing).
-This document is regenerated after final analysis; everything else is final.
+As of 2026-07-10. COMPLETE — all registered analyses finished; no pending
+results. Campaign totals: ~16,300 manifest-tracked runs, zero failures.
 
 ---
 
@@ -139,14 +138,35 @@ docs/confirmatory_rate_verification.md).
   schedule is calibrated to its own conservative sample sizes (~1e15 here) and
   is far less sample-efficient than the polynomial schedule at feasible scale.
   Floor ratios (lower bounds): 10.8x to 297x (results/confirmatory/comparison.csv).
-- B' ladder (registered escalation: T x 4^j until crossing, j <= 4):
-  PENDING — first-crossing table -> docs/confirmatory_b2.md,
-  results/confirmatory/b2_table.csv.
+- B' ladder result (registered escalation: T x 4^j until crossing, j <= 4):
+  all five eps=0.15 batches first crossed at the TOP rung (j=4), overheads
+  3.1x-5.5x vs the polynomial schedule at equal reliability; all five
+  eps=0.04 batches NEVER crossed within the 256x ladder (overhead lower
+  bounds ~15x-45x). Tables: docs/confirmatory_b2.md,
+  results/confirmatory/b2_table.csv. Amendment AM-3 records the deliverable
+  redefinition (docs/AM3_PACKET.md).
 
-### 4.9 Horizon exponent theta — PENDING (gamma sweep finishing)
-7 cells x gamma in {0.45, 0.5, 0.7, 0.85} + existing 0.6 rows; free-theta
-global fit with profile-likelihood 95% CI; mandatory exclusion phrasing.
-Will land in docs/theta_profile.md + figure 6.
+### 4.9 Horizon exponent theta (gamma sweep complete: 4,200 runs, 0 failures, 0 censored)
+Pooled dataset: 7 cells x gamma in {0.45, 0.5, 0.6, 0.7, 0.85} x 4 eps =
+140 observations. Free-theta global fits (theta = last param):
+F1 [logA=-0.333, logB=-6.101, theta=2.974], sigma=0.554, AIC=-17.4 (best);
+F3 AIC=-16.2; F0 AIC=+1.2; F2 AIC=+488.9.
+
+**Registered claim (mandatory phrasing): "the data exclude theta <= 2.7 at
+95% and theta >= 3.2; consistent with values in [2.8, 3.1]."**
+Profile minimum theta = 3.0. Reference exponents from the bounds literature:
+3, 4, 5 — the target theorem's 4 IS EXCLUDED: the measured horizon dependence
+of actual difficulty is ~cubic, one full power below the bound's quartic.
+(Interpretation guardrail: the theorem is an upper bound, so this is a
+looseness measurement in the horizon dimension, not a contradiction. Notable
+context: the same paper's SYNCHRONOUS |A|=1 result scales as (1-gamma)^-3.)
+
+Pooled free-theta holdout (main + gamma rows, 20 folds, median rel. error):
+F0 0.369, F1 0.382, F3 0.387, F2 11.8. Honest nuance for the paper: pooled
+across gammas the forms strain equally (~37-39%) and the burn-in term no
+longer buys held-out accuracy (F0 ~ F1), consistent with its tiny fitted
+weight; the gamma_base-tier ranking (F1 best at 12.6%) and the LR evidence
+that B > 0 stand unchanged. Figure: fig6_theta_profile.
 
 ## 5. Asset inventory (paths relative to repo root)
 

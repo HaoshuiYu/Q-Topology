@@ -156,3 +156,19 @@ claims stay inside the frozen templates with tier labels. Amendment AM-3 is pre-
 as drafted in docs/AM3_PACKET.md, pending only the B' numbers; it is appended to the prereg
 once docs/confirmatory_b2.md exists. Venue selection on Jul 11 follows
 docs/workshop_selection_rubric.md as committed.
+
+## 2026-07-10 — FINAL ANALYSIS COMPLETE: theta result, B' overheads, data phase closed
+
+Gamma sweep 4,200/4,200 (0 failed, 0 censored) -> results_gamma.csv (112 rows). Free-theta
+global fit on 140 pooled observations across gamma in {0.45,...,0.85}: F1 best (AIC -17.4,
+sigma 0.554). THETA PROFILE: minimum 3.0, 95% CI [2.8, 3.1]; registered claim: "the data
+exclude theta <= 2.7 at 95% and theta >= 3.2; consistent with [2.8, 3.1]" — the target
+theorem's quartic horizon exponent is excluded; measured dependence is ~cubic (a looseness
+measurement in the horizon dimension; upper bounds are not contradicted). Pooled free-theta
+holdout: F0 0.369 ~ F1 0.382, F3 0.387, F2 11.8 — burn-in no longer buys pooled held-out
+accuracy (consistent with tiny B); gamma_base ranking and the B>0 LR stand. B' ladder:
+eps=0.15 first crossings all at j=4, overhead 3.1-5.5x vs poly; eps=0.04 never crossed
+within 256x (lower bounds ~15-45x). AM-3 packet finalized (docs/AM3_PACKET.md, dated
+2026-07-10) — awaiting the paste. All six figures rendered; compendium updated to COMPLETE;
+paper assets regenerated. ~16,300 runs total, zero failures, compute ~350 core-h of the
+4,000 budget. The data phase of the project is closed.

@@ -1,7 +1,7 @@
-# Amendment AM-3 packet: confirmatory-tier deliverable (DRAFT — numbers pending B')
+# Amendment AM-3 packet: confirmatory-tier deliverable (FINAL — ready to append)
 
-Status: prepared while the B' ladder runs; finalize the bracketed numbers from
-docs/confirmatory_b2.md before appending AM-3 to the prereg.
+Status: numbers filled from docs/confirmatory_b2.md (2026-07-10). Paste the
+yaml block below into the prereg amendments list.
 
 ## Situation
 
@@ -12,13 +12,15 @@ constant rate converge below the eps targets so that difficulties and fits can
 be extracted. Empirically they do not at registered budgets: the theorem's
 coupled (T, eta) prescription floors above both targets at T = 3x forecast
 (all 10 Option-B batches censored; docs/confirmatory_analysis.md), and the B'
-ladder shows first crossings only at [FILL: which (cell, eps) crossed, at what
-T multiples] with [FILL: n] combinations never crossing within the 256x ladder.
+ladder shows first crossings only at the top rung (j=4, 64-256x the registered
+budget) for the five eps=0.15 batches — overheads 3.1x-5.5x relative to the
+polynomial schedule at equal reliability — with all five eps=0.04 combinations
+never crossing within the 256x ladder (overhead lower bounds ~15x-45x).
 
 ## Proposed amendment text (paste into preregistration.yaml amendments list)
 
 ```yaml
-  - date: [FILL]
+  - date: 2026-07-10
     id: AM-3
     scope: confirmatory-tier deliverable redefinition (outcome-driven; procedure unchanged)
     text: >

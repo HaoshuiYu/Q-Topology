@@ -1,3 +1,7 @@
 | barbell_m35_L40 | 0.85 | 1.082e+10 | 13.1 |
 
 Total worst-case: 154 core-h (4% of remaining budget); 4200 runs.
+| barbell_m35_L40 | 0.85 | 1.082e+10 | 13.1 |
+
+Total worst-case: 154 core-h (4% of remaining budget); 4200 runs.
+finished in 17.69 h wall: {'skipped': 2367, 'done': 1833, 'failed': 0}
