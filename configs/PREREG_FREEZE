@@ -17,3 +17,7 @@ amended: 2026-07-04
 # transfer test, both pre-data; evidence in docs/MATCHED_PAIRS_PACKET.md).
 amended_sha256_am2: 49cf0ad1842dce7eb0e4ead849143be8756e014179db224295c36dcd8961b6e9
 amendments: [AM-1, AM-2]
+# AM-3 appended (adopted 2026-07-13 with the public release; drafted 2026-07-10
+# from docs/AM3_PACKET.md; confirmatory-tier deliverable redefinition).
+amended_sha256_am3: db1dd30d74eb9f11755888fad417dd16360e4fecab8a907f04562c7b64fe8743
+amendments: [AM-1, AM-2, AM-3]

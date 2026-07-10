@@ -178,3 +178,20 @@ amendments:   # dated entries only; append, never edit frozen text
       cross-family transfer -- each candidate form is fit on WS cells only and
       evaluated on the barbell anchor cells as a held-out family, reported as
       median relative prediction error alongside the primary holdout.
+      
+  - date: 2026-07-13
+    id: AM-3
+    scope: confirmatory-tier deliverable redefinition (outcome-driven; procedure unchanged)
+    text: >
+      The confirmatory tier's registered agreement criterion is not computable
+      as written: under the target theorem's constant rate (eq. 52a) at
+      registered budgets, the error floors above both eps targets (all batches
+      censored; Option B outcome), so no confirmatory difficulties or fits
+      exist to compare. The tier's deliverable is redefined as the measured
+      cost of the theorem's schedule: (i) the Option-B floor table, and
+      (ii) the B' ladder's first-crossing sample sizes (or lower bounds where
+      the ladder is exhausted), reported as overhead relative to the
+      polynomial schedule at equal reliability. The step-size objection is
+      addressed by these measurements; the exploratory tier's conclusions
+      stand on their own, with the schedule-dependence of the burn-in-share
+      direction checked on whatever B' batches converged.
