@@ -34,7 +34,7 @@ def main() -> None:
     shared = ["cell_id", "gamma", "eps", "t_mix", "mu_min", "t_cover",
               "difficulty", "censored"]
     df = pd.concat([base[shared], gamma_df[shared]], ignore_index=True)
-    print(f"{df['cell_id'].nunique()} cells x {sorted(df['gamma'].unique())} gammas "
+    print(f"{df['cell_id'].nunique()} cells x {sorted(float(g) for g in df["gamma"].unique())} gammas "
           f"x {df['eps'].nunique()} eps = {len(df)} rows")
 
     X = {k: df[k].to_numpy(dtype=float) for k in COLS}
@@ -42,7 +42,7 @@ def main() -> None:
     cens = df["censored"].to_numpy(dtype=bool)
 
     lines = ["# Global fit with free theta (amendment A1)", "",
-             f"{len(df)} observations across {sorted(df['gamma'].unique())}.", "",
+             f"{len(df)} observations across {sorted(float(g) for g in df["gamma"].unique())}.", "",
              "| form | params (last = theta unless fixed) | sigma | AIC |",
              "|---|---|---|---|"]
     for name in FORMS:

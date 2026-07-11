@@ -50,13 +50,12 @@ docs/          design notes, gate decisions, decision log
 
 ## Pipeline status
 
-- [x] Stage 1: graphs + exact layer
-- [x] Stage 2: design gate (GATE A) + compute forecast
-- [x] Stage 3: learning engine (occupancy invariant verified; 34M updates/s/core)
-- [x] Stage 4: pilot (GATE B)
-- [x] Stage 5: main sweep (5,835 runs; results/main/results_main.csv) + first-look fits
-- [x] Stage 6 runs: matched pairs (amendment AM-2 design; analysis pending)
-- [ ] Stage 7: skew slice + confirmatory constant-rate tier
-- [ ] Stage 8: gamma subgrid
-- [ ] Stage 9: final fits, holdout, figures (analysis freeze)
-- [ ] Stage 10: paper
+All registered stages complete (~16,000 manifest-tracked runs, zero failures):
+graphs + exact layer; design gate; learning engine (occupancy invariant
+verified); pilot gate; main sweep (results/main/results_main.csv); matched
+pairs (amendment AM-2 design); skew slice; confirmatory constant-rate tier
+(deliverable per amendment AM-3); gamma subgrid + free-theta profile; final
+fits, holdout, and figures. See docs/RESULTS_COMPENDIUM.md for the complete
+results summary and docs/theta_robustness.md for sensitivity checks.
+Exploratory extensions (skew q-sweep, degree residuals) are labeled as such
+in their result documents.

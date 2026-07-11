@@ -1,6 +1,6 @@
 # Global fit with free theta (amendment A1)
 
-140 observations across [np.float64(0.45), np.float64(0.5), np.float64(0.6), np.float64(0.7), np.float64(0.85)].
+140 observations across gamma in {0.45, 0.5, 0.6, 0.7, 0.85}.
 
 | form | params (last = theta unless fixed) | sigma | AIC |
 |---|---|---|---|

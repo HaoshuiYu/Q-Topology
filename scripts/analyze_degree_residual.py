@@ -62,6 +62,8 @@ def collect() -> pd.DataFrame:
     by_inst = defaultdict(list)
     for r in records:
         cfg = r["config"]
+        if cfg["cell_id"] not in meta:   # orphans from superseded set naming
+            continue
         by_inst[(cfg["cell_id"], cfg["instance"])].append(r)
     rows = []
     for (cell_id, inst), runs in sorted(by_inst.items()):
@@ -95,6 +97,12 @@ def main() -> None:
     ks = per_k.index.to_numpy()
     monotone = bool(np.all(np.diff(per_k["mean"].to_numpy()) < 0))
     slope = np.polyfit(np.log(ks), per_k["mean"].to_numpy(), 1)[0]
+    # (1b) de-confounding: with two |E| levels, k and N separate. Two-factor
+    # least squares: log_residual ~ a*log k + b*log N + c.
+    ok = df[~df["censored"]]
+    Xmat = np.column_stack([np.log(ok["k"]), np.log(ok["n"]), np.ones(len(ok))])
+    coef, *_ = np.linalg.lstsq(Xmat, ok["log_residual"].to_numpy(), rcond=None)
+    a_k, b_n = float(coef[0]), float(coef[1])
     # (3) eps concentration
     per_eps = df[~df["censored"]].groupby("eps")["log_residual"].mean()
     # adjacent-degree TOST per set (paired over instances, eps pooled per pair mean)
@@ -126,6 +134,10 @@ def main() -> None:
         "",
         f"Monotone decreasing in k: **{'YES' if monotone else 'NO'}** "
         f"(slope of mean residual vs log k: {slope:+.3f}).",
+        f"Two-factor de-confounding (two |E| levels): residual ~ "
+        f"{a_k:+.3f}*log k {b_n:+.3f}*log N — the k-coefficient is the degree",
+        "effect at fixed size; if |E| levels are missing this reduces to a",
+        "degree-or-size residual and is labeled as such.",
         "Residual by eps (pooled): "
         + ", ".join(f"{e}: {v:+.3f}" for e, v in per_eps.items()) + ".",
         "",

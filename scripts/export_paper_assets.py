@@ -122,8 +122,13 @@ def export_tables() -> None:
                          "$D$ (poly)": f"{d_poly:.3g}",
                          "$D$ (theorem rate)": d_str,
                          "overhead vs poly": overhead})
+        caption = ("% Caption note: ladder rungs are 4^j x the Option-B base "
+                   "budget T0 = 3x the F1 forecast at the target eps (j=4 = 256x "
+                   "T0); the overhead column is measured against the POLYNOMIAL "
+                   "schedule's difficulty at the same target, a different and "
+                   "smaller baseline.\n")
         (tdir / "confirmatory_b2.tex").write_text(
-            pd.DataFrame(rows).to_latex(index=False), encoding="utf-8")
+            caption + pd.DataFrame(rows).to_latex(index=False), encoding="utf-8")
 
     # per-cell main results (appendix-scale)
     main = rm[["cell_id", "t_mix", "mu_min", "eps", "difficulty",

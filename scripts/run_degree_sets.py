@@ -19,9 +19,11 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 
-N_EDGES = 1500                 # N = 500/375/300/250 at k = 6/8/10/12
+# Two edge-count levels: at fixed |E|, N = 2|E|/k couples degree and size;
+# the second level lets the analysis separate a k-effect from an N-effect.
+EDGE_LEVELS = [1500, 3000]     # N = 2|E|/k, e.g. 500/375/300/250 and 1000/750/600/500
 K_LEVELS = [6, 8, 10, 12]
-TMIX_FRACTIONS = [0.7, 0.2]    # of the binding (k=12) ring ceiling
+TMIX_FRACTIONS = [0.7, 0.2]    # of the binding (k=12) ring ceiling per level
 INSTANCES = 5
 SEEDS = 30
 WORKERS = 14
@@ -37,24 +39,27 @@ def find_sets() -> list[dict]:
 
     from qbound.graphs.matching import _ws_mediators, match_ws
 
-    mu = 1.0 / (2 * N_EDGES)
-    n12 = round(2 * N_EDGES / 12)
-    ring12, _ = _ws_mediators(n12, 12, 0, SeedSequence([SEARCH_SEED, 12]))
     sets = []
-    for si, frac in enumerate(TMIX_FRACTIONS):
-        target = frac * ring12
-        members = {}
-        for k in K_LEVELS:
-            m = match_ws(target, mu, SeedSequence([SEARCH_SEED, si, k]),
-                         k_candidates=(k,), verbose=True)
-            if m is None:
-                print(f"set {si}: k={k} UNMATCHED at target {target:,.0f}", flush=True)
-                continue
-            members[k] = {"n": m["n"], "k": k, "p": m["p"], "t_mix": m["t_mix"]}
-            print(f"set {si} k={k}: n={m['n']} s={m['s']} t_mix={m['t_mix']:,} "
-                  f"(err {m['tmix_rel_err']:.1%})", flush=True)
-        sets.append({"set_id": si, "target_t_mix": float(target),
-                     "mu_min": mu, "members": members})
+    for n_edges in EDGE_LEVELS:
+        mu = 1.0 / (2 * n_edges)
+        n12 = round(2 * n_edges / 12)
+        ring12, _ = _ws_mediators(n12, 12, 0, SeedSequence([SEARCH_SEED, n_edges, 12]))
+        for fi, frac in enumerate(TMIX_FRACTIONS):
+            si = f"E{n_edges}_t{fi}"
+            target = frac * ring12
+            members = {}
+            for k in K_LEVELS:
+                m = match_ws(target, mu, SeedSequence([SEARCH_SEED, n_edges, fi, k]),
+                             k_candidates=(k,), verbose=True)
+                if m is None:
+                    print(f"set {si}: k={k} UNMATCHED at target {target:,.0f}", flush=True)
+                    continue
+                members[k] = {"n": m["n"], "k": k, "p": m["p"], "t_mix": m["t_mix"]}
+                print(f"set {si} k={k}: n={m['n']} s={m['s']} t_mix={m['t_mix']:,} "
+                      f"(err {m['tmix_rel_err']:.1%})", flush=True)
+            sets.append({"set_id": si, "n_edges": n_edges,
+                         "target_t_mix": float(target), "mu_min": mu,
+                         "members": members})
     with open(REPO / "configs/grids/degree.yaml", "w", encoding="utf-8") as f:
         yaml.safe_dump({"master_seed": MASTER, "gamma": GAMMA,
                         "budget": {"instances": INSTANCES, "seeds": SEEDS},

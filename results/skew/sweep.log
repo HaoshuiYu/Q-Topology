@@ -1,0 +1,17 @@
+q=0.2 inst=0: mu_min=1.141e-04 t_mix=10 t_cap=6.43e+08
+q=0.2 inst=1: mu_min=1.172e-04 t_mix=10 t_cap=6.25e+08
+q=0.2 inst=2: mu_min=1.212e-04 t_mix=10 t_cap=6.05e+08
+q=0.1 inst=0: mu_min=2.000e-04 t_mix=10 t_cap=3.67e+08
+q=0.1 inst=1: mu_min=2.000e-04 t_mix=10 t_cap=3.67e+08
+q=0.1 inst=2: mu_min=2.000e-04 t_mix=10 t_cap=3.67e+08
+q=0.05 inst=0: mu_min=4.279e-05 t_mix=10 t_cap=1.71e+09
+q=0.05 inst=1: mu_min=4.188e-05 t_mix=10 t_cap=1.75e+09
+q=0.05 inst=2: mu_min=3.718e-05 t_mix=10 t_cap=1.97e+09
+q=0.02 inst=0: mu_min=6.373e-06 t_mix=11 t_cap=1.15e+10
+q=0.02 inst=1: mu_min=7.143e-06 t_mix=11 t_cap=1.03e+10
+q=0.02 inst=2: mu_min=4.947e-06 t_mix=10 t_cap=1.48e+10
+q=0.01 inst=0: mu_min=1.610e-06 t_mix=11 t_cap=4.56e+10
+q=0.01 inst=1: mu_min=1.773e-06 t_mix=11 t_cap=4.14e+10
+q=0.01 inst=2: mu_min=1.162e-06 t_mix=10 t_cap=6.31e+10
+skew sweep: 450 runs, 5.85e+12 samples (~47 core-h)
+finished in 10.52 h wall: {'skipped': 0, 'done': 450, 'failed': 0}

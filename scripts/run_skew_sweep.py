@@ -21,7 +21,7 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 
 Q_LEVELS = [0.20, 0.10, 0.05, 0.02, 0.01]
-INSTANCES = 3
+INSTANCES = 9   # raised from 3 so the instance-bootstrap CI has support
 SEEDS = 30
 WORKERS = 14
 EPS_TIGHT = 0.04
