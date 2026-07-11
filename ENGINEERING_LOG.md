@@ -188,3 +188,12 @@ CC-4: second edge level |E|=3000 added to the degree sets (two-factor log k + lo
 de-confounding in the analyzer; first-naming runs orphaned, analyzer skips). CC-5:
 README finalized, np.float64 artifact fixed, probe relic deleted; keep-awake removal
 and extension-result commits deferred until the top-up runs finish.
+
+## 2026-07-10 — Provenance and collinearity checks (E1, E6)
+
+E1: recomputed eq.-52a eta for all ten Option-B batches against manifest alphas — ratio
+1.000000 everywhere (clip documented); B' stands, no rerun; two-paper disambiguation
+(2102.06548 Thm 4 vs 2006.03041 Thm 1) appended to the verification doc. E6: the
+materialized degree design was perfectly collinear (corr(log k, log N) = -1.000, single
+|E| level); caught before the degree phase of the relaunch started; third edge level
+|E|=6000 added -> projected corr -0.35 (VIF 1.1); analyzer already level-agnostic.

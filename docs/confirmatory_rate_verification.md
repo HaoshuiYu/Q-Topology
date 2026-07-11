@@ -78,3 +78,19 @@ crosses eps or j = 4; report the first-crossing T (an empirical self-consistent
 sample size for the theorem's schedule shape) alongside the Option-B floors.
 Agreement is then assessed at the first-crossing batches. eta continues to
 follow (52a) exactly at each T_j; nothing else changes.
+
+## Provenance check (E1, 2026-07-10): implemented rate vs eq. 52a
+
+Recomputing eta = c1 log^3(T)/((1-gamma) T mu_min) with c1 = 1 for all ten
+Option-B batches and comparing against the alpha recorded in the manifests:
+ratio = 1.000000 for every batch (the 0.5 clip fired on four eps=0.15 batches
+exactly as documented above). The censoring outcome is therefore a property of
+the theorem's rate as written, not an implementation artifact.
+
+DISAMBIGUATION: the rate here is Theorem 4 / eq. (52a) of Li, Cai, Chen, Wei,
+Chi (arXiv:2102.06548v4; Operations Research 72(1), 2024) — the asynchronous
+(1-gamma)^4 refinement. It is NOT the constant rate of Li, Wei, Chi, Gu, Chen
+(arXiv:2006.03041, Theorem 1), which reads eta = c1/log(|S||A|T/delta) *
+min{(1-gamma)^4 eps^2 / gamma^2, 1/t_mix} and belongs to the earlier
+(1-gamma)^5 analysis; that form was this project's superseded placeholder and
+appears nowhere in the executed runs.

@@ -21,7 +21,8 @@ sys.path.insert(0, str(REPO))
 
 # Two edge-count levels: at fixed |E|, N = 2|E|/k couples degree and size;
 # the second level lets the analysis separate a k-effect from an N-effect.
-EDGE_LEVELS = [1500, 3000]     # N = 2|E|/k, e.g. 500/375/300/250 and 1000/750/600/500
+EDGE_LEVELS = [1500, 3000, 6000]   # N = 2|E|/k; three levels -> corr(log k, log N)
+                                   # ~ -0.35 (VIF 1.1) instead of -1.0 at one level
 K_LEVELS = [6, 8, 10, 12]
 TMIX_FRACTIONS = [0.7, 0.2]    # of the binding (k=12) ring ceiling per level
 INSTANCES = 5
