@@ -172,3 +172,19 @@ within 256x (lower bounds ~15-45x). AM-3 packet finalized (docs/AM3_PACKET.md, d
 2026-07-10) — awaiting the paste. All six figures rendered; compendium updated to COMPLETE;
 paper assets regenerated. ~16,300 runs total, zero failures, compute ~350 core-h of the
 4,000 budget. The data phase of the project is closed.
+
+## 2026-07-10 — Review-concern battery (CC-1..5)
+
+CC-1 theta robustness: cell-cluster bootstrap (300 reps) CI [2.71, 3.25], P(theta>=4)
+= 0.003; leave-one-gamma-out and relative-eps checks all EXCLUDE theta=4; exclusion
+verdict SURVIVES. Nuances recorded in docs/theta_robustness.md: theta_rel = theta_abs - 2
+identity reconciles the relative-eps check ([1.0,1.3] -> implied [3.0,3.3]); on the
+gamma<=0.7 subset the profile minimum moves to ~0.75 (short lever + probable local-
+exponent growth with gamma) while still excluding 4 by 2dNLL=253 — the exclusion is
+range-robust, the point location is not; claims stay exclusion-only per the frozen
+template. CC-2: B' multiplier baselines disambiguated (4^j x T0 vs overhead-vs-poly) in
+md/tex/generator. CC-3: skew sweep raised to 9 instances/q and relaunched (top-up).
+CC-4: second edge level |E|=3000 added to the degree sets (two-factor log k + log N
+de-confounding in the analyzer; first-naming runs orphaned, analyzer skips). CC-5:
+README finalized, np.float64 artifact fixed, probe relic deleted; keep-awake removal
+and extension-result commits deferred until the top-up runs finish.
