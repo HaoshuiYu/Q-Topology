@@ -15,3 +15,13 @@ wrote /mnt/c/Users/steve/Downloads/Programming/WS_topology_proper/paper_assets/f
 wrote /mnt/c/Users/steve/Downloads/Programming/WS_topology_proper/paper_assets/figures/fig5_skew.pdf
 wrote /mnt/c/Users/steve/Downloads/Programming/WS_topology_proper/paper_assets/figures/fig6_theta_profile.pdf
 assets -> /mnt/c/Users/steve/Downloads/Programming/WS_topology_proper/paper_assets
+[main 3dd8d5d] complete the exploratory extensions and refresh the paper assets
+ 20 files changed, 8418 insertions(+), 31 deletions(-)
+ create mode 100644 paper_assets/figures/fig4b_degree_residual.pdf
+ create mode 100644 results/close_out.log
+ create mode 100644 results/degree/degree_residual.csv
+ create mode 100644 results/figures/fig4b_degree_residual.png
+ create mode 100644 results/figures/fig5_skew_sweep.png
+ create mode 100644 results/skew/skew_sweep.csv
+ delete mode 100644 scripts/keep_awake.ps1
+CLOSE_OUT_DONE 2026-07-13T08:34:45-07:00

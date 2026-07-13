@@ -1,7 +1,7 @@
 # Skew analysis — EXPLORATORY mu_min exponent sweep (supersedes the
 single-level slice below; registered slice retained for the record)
 
-q in {0.20, 0.10, 0.05, 0.02, 0.01} x 3 instances at (N=500, k=10,
+q in {0.20, 0.10, 0.05, 0.02, 0.01} x 9 instances at (N=500, k=10,
 p=0.05), N*k fixed; mu_min exact per point (range ~2 decades).
 Exponent = slope of log D vs log mu_min; 95% bootstrap CI over instances.
 
