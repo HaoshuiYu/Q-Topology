@@ -1,0 +1,17 @@
+close_out started 2026-07-12T18:04:18-07:00
+sweeps complete 2026-07-13T08:34:00-07:00
+eps=0.3: exponent -0.666 [-0.683, -0.648] (excludes 0; excludes -1)
+eps=0.15: exponent -0.650 [-0.679, -0.626] (excludes 0; excludes -1)
+eps=0.08: exponent -0.612 [-0.628, -0.595] (excludes 0; excludes -1)
+eps=0.04: exponent -0.619 [-0.642, -0.596] (excludes 0; excludes -1)
+wrote skew sweep analysis + figure
+monotone in k: True; slope -0.269
+wrote degree residual analysis + figure
+tables -> /mnt/c/Users/steve/Downloads/Programming/WS_topology_proper/paper_assets/tables
+wrote /mnt/c/Users/steve/Downloads/Programming/WS_topology_proper/paper_assets/figures/fig1_mediator_cloud.pdf
+wrote /mnt/c/Users/steve/Downloads/Programming/WS_topology_proper/paper_assets/figures/fig2_burn_in_share.pdf
+wrote /mnt/c/Users/steve/Downloads/Programming/WS_topology_proper/paper_assets/figures/fig3_holdout.pdf
+wrote /mnt/c/Users/steve/Downloads/Programming/WS_topology_proper/paper_assets/figures/fig4_matched_pairs.pdf
+wrote /mnt/c/Users/steve/Downloads/Programming/WS_topology_proper/paper_assets/figures/fig5_skew.pdf
+wrote /mnt/c/Users/steve/Downloads/Programming/WS_topology_proper/paper_assets/figures/fig6_theta_profile.pdf
+assets -> /mnt/c/Users/steve/Downloads/Programming/WS_topology_proper/paper_assets

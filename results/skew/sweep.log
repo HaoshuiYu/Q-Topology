@@ -61,3 +61,4 @@ q=0.01 inst=6: mu_min=1.275e-06 t_mix=11 t_cap=5.75e+10
 q=0.01 inst=7: mu_min=1.643e-06 t_mix=10 t_cap=4.46e+10
 q=0.01 inst=8: mu_min=1.580e-06 t_mix=11 t_cap=4.64e+10
 skew sweep: 1350 runs, 1.74e+13 samples (~141 core-h)
+finished in 37.66 h wall: {'skipped': 450, 'done': 900, 'failed': 0}
