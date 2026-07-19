@@ -197,3 +197,16 @@ E1: recomputed eq.-52a eta for all ten Option-B batches against manifest alphas 
 materialized degree design was perfectly collinear (corr(log k, log N) = -1.000, single
 |E| level); caught before the degree phase of the relaunch started; third edge level
 |E|=6000 added -> projected corr -0.35 (VIF 1.1); analyzer already level-agnostic.
+
+## 2026-07-19 — Drift assets integrated (fig6b)
+
+Applied the pre-computed exploratory drift package verbatim from the external
+archive: scripts/analyze_drift.py, docs/drift_analysis.md, fig6b (png+pdf), and
+two local_exponents.json artifacts; docs/skew_analysis.md "Reading" corrected to
+the measured ~-0.62 (CIs exclude 0 and -1) and docs/matched_analysis.md degree
+section updated to the three-|E| de-confounded fit (a=-0.122, b=+0.146,
+corr(a_hat,b_hat)=+0.33). Nothing recomputed — seeded outputs are canonical and
+already cited by the manuscript; byte-compared against the archive, 63 tests
+pass, PREREG_FREEZE untouched. Note for review: the two JSON artifacts sit under
+results/*/artifacts/ which .gitignore excludes (artifacts/ rule), so they exist
+on disk but are not in the commit — force-add if they should be tracked.
