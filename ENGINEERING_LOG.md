@@ -209,4 +209,7 @@ corr(a_hat,b_hat)=+0.33). Nothing recomputed — seeded outputs are canonical an
 already cited by the manuscript; byte-compared against the archive, 63 tests
 pass, PREREG_FREEZE untouched. Note for review: the two JSON artifacts sit under
 results/*/artifacts/ which .gitignore excludes (artifacts/ rule), so they exist
-on disk but are not in the commit — force-add if they should be tracked.
+on disk but are not in the commit. RESOLVED: convention stands, no force-add —
+the artifacts regenerate deterministically via scripts/analyze_drift.py (seeded,
+SEED=20260719), and the supplementary package will be a filesystem snapshot, so
+the on-disk copies travel with it regardless of git tracking. Item closed.
