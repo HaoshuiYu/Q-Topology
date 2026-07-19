@@ -52,9 +52,16 @@ deterministic refit of the 164-row dataset -- not a new specification).
 | 12 | +0.0058 | 0.0139 | 120 |
 
 Monotone decreasing in k: **YES** (slope of mean residual vs log k: -0.269).
-Two-factor de-confounding (two |E| levels): residual ~ -0.122*log k +0.146*log N — the k-coefficient is the degree
-effect at fixed size; if |E| levels are missing this reduces to a
-degree-or-size residual and is labeled as such.
+Two-factor de-confounding (three |E| levels: {1500, 3000, 6000}; realized
+design corr(log k, log N) = -0.416, VIF ~ 1.1 -- the repaired design after
+the pre-compute collinearity catch): residual ~ a*log k + b*log N with
+a = -0.122, CI [-0.157, -0.081] and b = +0.146, CI [0.133, 0.161]
+(cell-cluster bootstrap, B = 4000, seeded), both excluding 0. The
+bootstrap coefficient draws give corr(a_hat, b_hat) = +0.33 -- far from
+the -1 that would mark a collinear ghost -- so the degree and size
+effects are genuinely separated and a pure degree effect is claimable:
+sparser graphs are harder at fixed size, ~12% per e-fold of k,
+concentrated at tight eps.
 Residual by eps (pooled): 0.04: +0.257, 0.08: +0.113, 0.15: +0.002, 0.3: -0.048.
 
 | set | pair | ratio | p_TOST | equivalent |
