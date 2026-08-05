@@ -2,7 +2,7 @@
 
 Mean rewards p_{s,a} ~ Uniform[0,1] drawn once per instance from reward_seed;
 a visit to (s,a) returns Bernoulli(p_{s,a}). The recipe is identical for every
-graph -- reward_seed varies only by instance index.
+graph. The primary variation exists in the reward_seed according to the instance index.
 """
 
 from __future__ import annotations
