@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+title: "Q-Topology: a preregistered empirical test of Q-learning sample-complexity bounds"
+authors:
+  - family-names: Yu
+    given-names: Haoshui
+year: 2026
+url: "https://github.com/HaoshuiYu/Q-Topology"
+message: "Manuscript in preparation for TMLR; citation will be updated."
